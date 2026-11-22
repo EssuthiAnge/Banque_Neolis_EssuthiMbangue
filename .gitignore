@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Données persistantes des conteneurs
+postgres_data/
+mongo_data/
+data/
+
+# Fichiers temporaires (hors sauvegardes livrables)
+*.tmp
+*.swp
+
+# Système
+.DS_Store
+Thumbs.db
