@@ -228,3 +228,12 @@ Les refus constituent des résultats conformes aux tests négatifs d'autorisatio
 **État d'avancement :** infrastructure Docker opérationnelle, huit bases logiques initialisées, comptes administrateurs dédiés créés, connexions graphiques établies et tests d'isolation réalisés avec succès pour les accès vérifiés.
 
 **Statut :** les travaux techniques principaux de la partie 1.1 sont réalisés. La documentation générale, le schéma d'architecture et quelques vérifications complémentaires restent à finaliser.
+## 10. Anomalie A-03 : bases système accessibles aux comptes `adm_*`
+
+- **Constat :** `adm_dev` pouvait se connecter aux bases `postgres` et `template1`. Le `REVOKE ... FROM PUBLIC` n'avait été appliqué qu'aux bases `neolis_*`.
+- **Cause :** par défaut, PostgreSQL accorde `CONNECT` à `PUBLIC` sur toutes les bases, y compris les bases système.
+- **Correction :** `REVOKE ALL ON DATABASE postgres FROM PUBLIC` et `REVOKE ALL ON DATABASE template1 FROM PUBLIC`, ajoutés en fin du script d'initialisation (lignes 71-72) pour rester reproductibles.
+- **Vérification :** les 4 comptes `adm_*` (dev, qualif, prod, preprod) reçoivent `FATAL: permission denied for database ...` sur `postgres` et `template1` (8 refus). Le superutilisateur `postgre_root` garde son accès.
+- **Preuve :** capture 1.1_18_test_durcissement_bases_systeme.png.
+- **Remarque :** le bloc de durcissement étant placé après le message final du script, « INITIALISATION POSTGRESQL TERMINEE » s'affiche avant lui. Sans conséquence fonctionnelle.
+- **Leçon :** le moindre privilège doit être testé sur tous les objets, pas seulement ceux que l'on a créés.

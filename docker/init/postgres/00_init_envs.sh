@@ -65,3 +65,9 @@ create_environment "prod" "$PG_ADM_PROD_PASSWORD"
 echo "=========================================="
 echo " INITIALISATION POSTGRESQL TERMINEE "
 echo "=========================================="
+
+# Durcissement : les bases systeme ne sont plus ouvertes a tous.
+psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d postgres <<'SQL'
+REVOKE ALL ON DATABASE postgres FROM PUBLIC;
+REVOKE ALL ON DATABASE template1 FROM PUBLIC;
+SQL
