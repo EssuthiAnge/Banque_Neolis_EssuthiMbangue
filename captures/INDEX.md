@@ -16,7 +16,14 @@
 | 1.1_12_SEC-201_Test_Isolation_MongoDB_qualif_prod | SEC-201 / RG15 | adm_qualif et adm_prod limités à leur base (MongoDB) |
 | 1.1_13_test_durcissement_bases_systeme | SEC-201 / A-03 | 8 refus sur postgres et template1, accès du superuser conservé |
 
-## Captures à refaire
-- Fenêtre « Connection test » DBeaver (Connected, PostgreSQL 17.11)
-- Fenêtre « New Connection » Compass (sans mot de passe)
-- Types de connexion DBeaver (Development / Test / Production)
+## Captures complémentaires (connexions DBeaver)
+
+| Fichier | Ticket / règle | Ce que la capture prouve |
+|---|---|---|
+| 1.1_14_dbeaver_parametres_connexion_dev | INC-001 | Paramètres de la connexion neolis_dev (compte adm_dev, port 5434, mot de passe masqué) |
+| 1.1_15_dbeaver_connexion_reussie | INC-001 | Test de connexion réussi, PostgreSQL 17.11 |
+| 1.1_16_dbeaver_parametres_connexion_preprod | INC-001 / RG15 | Connexion neolis_preprod avec adm_preprod |
+| 1.1_17_dbeaver_parametres_connexion_prod | INC-001 / RG15 | Connexion neolis_prod avec adm_prod |
+| 1.1_18_dbeaver_type_connexion_development | RG15 | Choix du type de connexion Development / Test / Production |
+| 1.1_19_dbeaver_types_connexion_proprietes | RG15 | Paramètres des types de connexion |
+| 1.1_20_compass_nouvelle_connexion_27018 | INC-001 | Paramètres de la connexion Compass (hôte localhost, port 27018, sans mot de passe) |

@@ -234,6 +234,6 @@ Les refus constituent des résultats conformes aux tests négatifs d'autorisatio
 - **Cause :** par défaut, PostgreSQL accorde `CONNECT` à `PUBLIC` sur toutes les bases, y compris les bases système.
 - **Correction :** `REVOKE ALL ON DATABASE postgres FROM PUBLIC` et `REVOKE ALL ON DATABASE template1 FROM PUBLIC`, ajoutés en fin du script d'initialisation (lignes 71-72) pour rester reproductibles.
 - **Vérification :** les 4 comptes `adm_*` (dev, qualif, prod, preprod) reçoivent `FATAL: permission denied for database ...` sur `postgres` et `template1` (8 refus). Le superutilisateur `postgre_root` garde son accès.
-- **Preuve :** capture 1.1_18_test_durcissement_bases_systeme.png.
+- **Preuve :** capture 1.1_13_test_durcissement_bases_systeme.png.
 - **Remarque :** le bloc de durcissement étant placé après le message final du script, « INITIALISATION POSTGRESQL TERMINEE » s'affiche avant lui. Sans conséquence fonctionnelle.
 - **Leçon :** le moindre privilège doit être testé sur tous les objets, pas seulement ceux que l'on a créés.
