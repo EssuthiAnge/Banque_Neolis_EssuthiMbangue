@@ -1,6 +1,7 @@
-# Journal de bord - 1.1 Installation et isolement du laboratoire
+# Journal de bord – 1.1 Installation et isolement du laboratoire
 
-**Auteur :** ESSUTHI MBANGUE Ange Armel (travail individuel)
+**Auteur :** ESSUTHI MBANGUE Ange Armel (travail individuel)  
+**Période :** 22-23 novembre 2026
 
 **Outils d'assistance utilisés :**
 - Claude (Anthropic) : analyse du sujet, planification, conception et relecture des scripts.
@@ -11,117 +12,219 @@ Toutes les commandes ont été exécutées par moi et leurs résultats vérifié
 
 ## 1. Mise en place du dépôt
 
-- **Objectif :** structure conforme à la section 6.2 du sujet, suivie avec Git.
-- **Actions :** création de l'arborescence, `git init -b main`, `.gitignore`, `README.md`.
-- **Décision :** arborescence organisée par livrable plutôt que par partie du cours, pour faciliter le travail du correcteur. Le suivi par partie est conservé dans `docs/`.
-- **Décision :** les sauvegardes (`.dump`, `.backup`) ne sont pas exclues de Git : ce sont des livrables de la partie 5. Elles ne contiendront que des données synthétiques.
+- **Objectif :** créer une structure conforme à la section 6.2 du sujet et assurer le suivi du projet avec Git.
+- **Actions :** création de l'arborescence, initialisation du dépôt avec `git init -b main`, création du `.gitignore` et du `README.md`.
+- **Décision :** arborescence organisée par livrable plutôt que par partie du cours, pour faciliter le travail du correcteur. Le suivi pédagogique par partie est conservé dans `docs/`.
+- **Décision :** les sauvegardes (`.dump`, `.backup`) ne sont pas exclues de Git, car elles constituent des livrables de la partie 5. Elles ne contiendront que des données synthétiques.
 
 ## 2. Choix d'architecture
 
-- **Choix :** un conteneur PostgreSQL 17 (4 bases logiques) et un conteneur MongoDB 7.0 (4 bases logiques).
-- **Raison :** laboratoire simple, faible consommation de ressources, séparation logique des environnements.
-- **Organisation :** DEV `neolis_dev`, QUALIF `neolis_qualif`, PRÉPROD `neolis_preprod`, PROD `neolis_prod` (mêmes noms dans les deux moteurs).
+- **Choix :** un conteneur PostgreSQL 17 hébergeant quatre bases logiques et un conteneur MongoDB 7.0 hébergeant également quatre bases logiques.
+- **Raison :** simplification du laboratoire, limitation de la consommation des ressources et séparation logique des environnements.
+- **Organisation :**
+  - DEV : `neolis_dev`
+  - QUALIF : `neolis_qualif`
+  - PRÉPROD : `neolis_preprod`
+  - PROD : `neolis_prod`
 
-**Limites :** les quatre bases d'un même moteur partagent une instance, un processus et un disque. Une panne de l'instance PostgreSQL affecte les quatre bases PostgreSQL, et il en va de même pour MongoDB. L'isolation est logique (droits, rôles), pas physique. Une sauvegarde externe reste donc indispensable.
+Les mêmes noms de bases sont utilisés dans les deux moteurs.
+
+**Limites de cette architecture :**
+
+Les quatre bases d'un même moteur partagent une même instance de base de données et le stockage associé au conteneur. Une panne de l'instance PostgreSQL peut donc affecter les quatre bases PostgreSQL. Il en va de même pour MongoDB.
+
+Cette architecture assure une isolation logique des données et des permissions, mais pas une isolation physique ou une indépendance complète des infrastructures.
+
+Une stratégie de sauvegarde externe reste donc indispensable.
 
 ## 3. Sécurité de la configuration
 
-- Mots de passe générés avec `openssl rand -hex 16`, différents pour chaque rôle et chaque environnement.
-- Secrets dans `.env`, exclu de Git, permissions `600`. Modèle sans secret dans `.env.example`.
-- Ports publiés uniquement sur `127.0.0.1` : le service n'est pas joignable depuis l'extérieur de la machine. Les conteneurs d'un même réseau Docker peuvent en revanche se joindre entre eux.
-- Superutilisateur PostgreSQL et compte root MongoDB réservés à l'initialisation et aux opérations techniques. Les connexions courantes utilisent les comptes dédiés.
+- Mots de passe générés avec `openssl rand -hex 16`.
+- Mots de passe différents pour chaque rôle et chaque environnement.
+- Secrets conservés dans `.env`, exclu du suivi Git.
+- Mise à disposition d'un modèle sans secret dans `.env.example`.
+- Permissions du fichier `.env` limitées au propriétaire (`chmod 600`).
+- Ports publiés uniquement sur `127.0.0.1`.
+- Comptes administrateurs dédiés à chaque environnement.
 
-**PostgreSQL :** un rôle `adm_<env>` par base, `NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION`, `REVOKE ALL ... FROM PUBLIC` sur chaque base `neolis_*`, `GRANT CONNECT` explicite à l'administrateur concerné.
+**Précision réseau :** les ports publiés ne sont pas directement accessibles depuis les interfaces réseau externes de la machine hôte. Les conteneurs appartenant au même réseau Docker peuvent néanmoins communiquer entre eux.
 
-**MongoDB :** un utilisateur `adm_<env>` par base, avec le rôle `dbOwner` limité à sa propre base.
+**PostgreSQL :**
 
-**Preuves :** captures 1.1_01 et 1.1_02.
+- Un rôle `adm_<env>` par base.
+- Privilèges `NOSUPERUSER`, `NOCREATEDB`, `NOCREATEROLE` et `NOREPLICATION`.
+- Révocation des privilèges accordés à `PUBLIC` sur chaque base `neolis_*`.
+- Attribution explicite du droit `CONNECT` à l'administrateur concerné.
+
+**MongoDB :**
+
+- Un utilisateur `adm_<env>` par base.
+- Attribution du rôle `dbOwner` limité à sa propre base.
+
+Le superutilisateur PostgreSQL et le compte root MongoDB sont réservés aux opérations d'initialisation et aux opérations techniques nécessitant leurs privilèges. Les connexions courantes s'effectuent avec les comptes dédiés.
+
+**Preuves :**
+- `1.1_01_script_init_postgres.png`
+- `1.1_02_script_init_mongo.png`
 
 ## 4. Anomalie A-01 : PostgreSQL en redémarrage permanent
 
-- **Symptôme :** `docker compose ps` affiche `Restarting (1)` pour PostgreSQL, alors que MongoDB est `healthy` (capture 1.1_03).
-- **Diagnostic :** `docker compose logs postgres --tail=80`.
+- **Symptôme :** `docker compose ps` affiche `Restarting (1)` pour PostgreSQL, alors que MongoDB est `healthy`.
+- **Diagnostic :** consultation des journaux avec `docker compose logs postgres --tail=80`.
 - **Message observé :** `initdb: error: superuser name "pg_root" is disallowed; role names cannot begin with "pg_"`.
 - **Cause :** les noms de rôles commençant par `pg_` sont réservés par PostgreSQL.
-- **Correction :** `pg_root` remplacé par `postgre_root` dans `.env`, et aussi dans `.env.example` (sinon un autre utilisateur retomberait sur la même erreur). Relance de PostgreSQL seul.
-- **Vérification :** service `healthy`, 4 bases présentes avec leur propriétaire (capture 1.1_04).
-- **Leçon :** lire les journaux du conteneur avant de corriger ; vérifier que les valeurs du modèle de configuration respectent les contraintes du moteur.
+- **Correction :** remplacement du nom `pg_root` par `postgre_root` dans `.env` et `.env.example`.
+- **Vérification :** relancement du service PostgreSQL et confirmation de son état `healthy`. Les quatre bases ont ensuite été créées avec leurs propriétaires respectifs.
+
+**Leçon retenue :** consulter les journaux du conteneur avant d'entreprendre une correction. Vérifier également que les valeurs du modèle de configuration respectent les contraintes du moteur utilisé.
+
+**Preuves :**
+- `1.1_03_anomalie_postgres_restarting.png`
+- `1.1_04_diagnostic_pg_root_et_verification_postgres.png`
 
 ## 5. Anomalie A-02 : port PostgreSQL 5434 au lieu de 5433
 
 - **Cause :** le port 5433 est déjà utilisé par le conteneur PostgreSQL d'un autre projet (SentinAI).
-- **Correction :** port hôte 5434 pour NÉOLIS (`127.0.0.1:5434`). MongoDB reste sur `127.0.0.1:27018`.
+- **Correction :** utilisation du port hôte 5434 pour NÉOLIS.
+- **Configuration retenue :**
+  - PostgreSQL : `127.0.0.1:5434`
+  - MongoDB : `127.0.0.1:27018`
 - **Alignement :** `.env.example` mis à jour avec ces valeurs par défaut. Les ports restent configurables via `.env`.
 
-## 6. Vérifications effectuées
+## 6. Vérifications de l'initialisation
 
-**PostgreSQL :** `\l` confirme les 4 bases et leurs propriétaires (`neolis_dev` → `adm_dev`, `neolis_qualif` → `adm_qualif`, `neolis_preprod` → `adm_preprod`, `neolis_prod` → `adm_prod`).
+**PostgreSQL :**
 
-**MongoDB :** 4 bases (`show dbs`), 4 utilisateurs, et 4 collections exactes dans chaque base : `evenements_navigation`, `historiques_operations`, `evenements_cheques`, `journaux_audit` (captures 1.1_05 et 1.1_06).
+- Vérification de la présence des quatre bases avec `\l`.
+- Vérification des propriétaires :
+  - `neolis_dev` → `adm_dev`
+  - `neolis_qualif` → `adm_qualif`
+  - `neolis_preprod` → `adm_preprod`
+  - `neolis_prod` → `adm_prod`
 
-**Autre difficulté :** erreur `cannot attach stdin to a TTY-enabled container because stdin is not a terminal` en envoyant un script à `mongosh` par heredoc. Corrigée avec `docker compose exec -T`.
+**MongoDB :**
+
+- Vérification des quatre environnements.
+- Vérification de l'existence des quatre utilisateurs administrateurs.
+- Vérification de la présence des quatre collections attendues dans chaque base.
+
+**Collections créées :**
+
+- `evenements_navigation`
+- `historiques_operations`
+- `evenements_cheques`
+- `journaux_audit`
+
+**Autre difficulté rencontrée :**
+
+Erreur `cannot attach stdin to a TTY-enabled container because stdin is not a terminal` lors de l'exécution d'un script transmis à MongoDB.
+
+**Correction :** utilisation de l'option `-T` avec `docker compose exec` pour désactiver l'allocation du pseudo-terminal.
+
+**Preuves :**
+- `1.1_05_verification_mongo_4_environnements.png`
+- `1.1_06_mongo_show_dbs.png`
 
 ## 7. Connexion des clients graphiques
 
-- **MongoDB Compass :** 4 connexions, une par environnement, colorées : DEV vert, QUALIF jaune, PRÉPROD orange, PROD rouge (captures 1.1_11 et 1.1_12).
-- **DBeaver :** 4 connexions PostgreSQL distinctes, avec le compte `adm_<env>` correspondant, classées Development / Test / Production (capture 1.1_13).
-- **Intérêt :** réduire le risque de confusion d'environnement, l'une des causes de l'incident décrit dans le sujet.
-- Aucun mot de passe n'apparaît dans les captures.
+**MongoDB Compass :**
+
+- Création de quatre connexions, une par environnement.
+- Différenciation visuelle par couleurs :
+  - DEV : vert.
+  - QUALIF : jaune.
+  - PRÉPROD : orange.
+  - PROD : rouge.
+- Vérification des connexions aux bases correspondantes.
+
+**DBeaver Community :**
+
+- Création de quatre connexions PostgreSQL distinctes.
+- Utilisation des comptes administrateurs propres à chaque environnement.
+- Différenciation des connexions selon leur usage : Development, Test et Production.
+
+**Intérêt :** réduire les risques de confusion entre environnements, notamment les manipulations accidentelles sur la base de production.
+
+**Précaution :** aucun mot de passe ne doit apparaître dans les captures d'écran livrées.
+
+**Preuves :**
+- `1.1_07_compass_neolis1_connexion_27018.png`
+- `1.1_07_compass_neolis2_connexion_27018.png`
+- `1.1_09_dbeaver_4_connexions_neolis.png`
 
 ## 8. Tests d'isolation des environnements
 
 **Objectif :** vérifier qu'un compte administrateur n'accède qu'à son propre environnement.
 
-**Méthode :** les tests sont exécutés dans les conteneurs avec `docker compose exec -T`. Les mots de passe sont lus depuis `.env` et ne s'affichent pas. Pour PostgreSQL, `psql -h localhost` est lancé à l'intérieur du conteneur, d'où le port 5432 dans les messages d'erreur (le port 5434 n'existe que côté hôte).
+**Méthode :** les tests ont été exécutés dans les conteneurs avec `docker compose exec -T`. Les mots de passe sont lus depuis `.env` et ne sont pas intégrés aux scripts livrés.
 
-### 8.1. PostgreSQL (7 tests)
+Pour PostgreSQL, `psql -h localhost` est exécuté à l'intérieur du conteneur. C'est pourquoi le port 5432 apparaît dans les messages d'erreur : le port 5434 est uniquement le port publié côté hôte.
 
-| Utilisateur | Base ciblée | Attendu | Observé |
-|---|---|---|---|
-| `adm_dev` | `neolis_dev` | Autorisé | `current_user = adm_dev`, `current_database = neolis_dev` |
-| `adm_dev` | `neolis_prod` | Refusé | `FATAL: permission denied for database "neolis_prod"` + `DETAIL: User does not have CONNECT privilege.` |
-| `adm_dev` | `neolis_qualif` | Refusé | `FATAL: permission denied for database "neolis_qualif"` + même DETAIL |
-| `adm_qualif` | `neolis_qualif` | Autorisé | `current_user = adm_qualif`, `current_database = neolis_qualif` |
-| `adm_qualif` | `neolis_prod` | Refusé | `FATAL: permission denied for database "neolis_prod"` |
-| `adm_prod` | `neolis_prod` | Autorisé | `current_user = adm_prod`, `current_database = neolis_prod` |
-| `adm_prod` | `neolis_dev` | Refusé | `FATAL: permission denied for database "neolis_dev"` |
-
-### 8.2. MongoDB (6 tests)
+### 8.1. Tests PostgreSQL (7 tests)
 
 | Utilisateur | Base ciblée | Attendu | Observé |
 |---|---|---|---|
-| `adm_dev` | `neolis_dev` | Autorisé | 4 collections |
-| `adm_dev` | `neolis_prod` | Refusé | `MongoServerError: not authorized on neolis_prod to execute command { listCollections ... }` |
-| `adm_qualif` | `neolis_qualif` | Autorisé | 4 collections |
-| `adm_qualif` | `neolis_prod` | Refusé | `MongoServerError: not authorized on neolis_prod ...` |
-| `adm_prod` | `neolis_prod` | Autorisé | 4 collections |
-| `adm_prod` | `neolis_dev` | Refusé | `MongoServerError: not authorized on neolis_dev ...` |
+| `adm_dev` | `neolis_dev` | Autorisé | Connexion réussie |
+| `adm_dev` | `neolis_prod` | Refusé | `permission denied` |
+| `adm_dev` | `neolis_qualif` | Refusé | `permission denied` |
+| `adm_qualif` | `neolis_qualif` | Autorisé | Connexion réussie |
+| `adm_qualif` | `neolis_prod` | Refusé | `permission denied` |
+| `adm_prod` | `neolis_prod` | Autorisé | Connexion réussie |
+| `adm_prod` | `neolis_dev` | Refusé | `permission denied` |
 
-**Différence entre les deux moteurs :** PostgreSQL refuse la **connexion** elle-même (droit `CONNECT` retiré). MongoDB accepte l'**authentification** de l'utilisateur dans sa base d'origine, puis refuse l'**exécution de la commande** sur une autre base.
+Les connexions autorisées ont permis de vérifier l'identité de l'utilisateur et la base courante avec `current_user` et `current_database()`.
 
-### 8.3. Bilan
+Les tentatives d'accès non autorisées ont été rejetées par PostgreSQL avec le message `User does not have CONNECT privilege`.
 
-- 13 tests exécutés, 13 conformes aux résultats attendus (7 PostgreSQL, 6 MongoDB).
-- Les refus sont des **tests positifs de la règle de protection** (RG15) : l'échec de la connexion démontre la présence du garde-fou.
-- **Preuves :** captures 1.1_15, 1.1_16, 1.1_17.
+### 8.2. Tests MongoDB (6 tests)
+
+| Utilisateur | Base ciblée | Attendu | Observé |
+|---|---|---|---|
+| `adm_dev` | `neolis_dev` | Autorisé | 4 collections accessibles |
+| `adm_dev` | `neolis_prod` | Refusé | `not authorized` |
+| `adm_qualif` | `neolis_qualif` | Autorisé | 4 collections accessibles |
+| `adm_qualif` | `neolis_prod` | Refusé | `not authorized` |
+| `adm_prod` | `neolis_prod` | Autorisé | 4 collections accessibles |
+| `adm_prod` | `neolis_dev` | Refusé | `not authorized` |
+
+Les comptes ont pu consulter les collections de leurs propres bases. Les tentatives de consultation des collections des autres environnements ont été rejetées par MongoDB avec une erreur d'autorisation.
+
+**Différence entre les deux moteurs :** PostgreSQL refuse la connexion à une base lorsque le droit `CONNECT` manque. MongoDB accepte l'authentification de l'utilisateur dans sa base d'origine, puis refuse l'exécution de la commande sur une autre base lorsque les privilèges nécessaires ne sont pas accordés.
+
+### 8.3. Bilan des tests
+
+- 13 tests exécutés.
+- 7 tests PostgreSQL et 6 tests MongoDB.
+- 13 résultats conformes aux comportements attendus.
+
+Les refus constituent des résultats conformes aux tests négatifs d'autorisation et démontrent l'application des restrictions d'accès prévues par la règle de sécurité RG15.
 
 **Limites :**
-- Toutes les combinaisons compte/base n'ont pas été testées (par exemple `adm_qualif` vers `neolis_dev`, ou `adm_prod` vers `neolis_qualif`). Il ne s'agit pas d'une vérification exhaustive.
-- Le `REVOKE ... FROM PUBLIC` n'a été appliqué qu'aux bases `neolis_*`. Les bases système `postgres` et `template1` conservent leurs droits par défaut. À vérifier et à durcir dans la matrice de droits (partie 3.1).
-- Les tests ont été exécutés depuis l'intérieur des conteneurs. Le contrôle d'accès réseau (`pg_hba.conf`) n'a pas été étudié.
 
-## 9. Reste à faire pour clore la partie 1.1
+- Toutes les combinaisons possibles compte/base n'ont pas été testées. Par exemple, `adm_qualif` vers `neolis_dev` ou `adm_prod` vers `neolis_qualif`.
+- Le `REVOKE ... FROM PUBLIC` a été appliqué aux bases `neolis_*`. Les bases système `postgres` et `template1` conservent leurs droits par défaut. Leur configuration sera examinée dans la matrice des droits de la partie 3.1.
+- Les tests ont été exécutés depuis l'intérieur des conteneurs. Le contrôle d'accès réseau via `pg_hba.conf` n'a pas été étudié à ce stade.
 
-- [x] Tests d'accès autorisé et refusé dans PostgreSQL
-- [x] Tests d'accès autorisé et refusé dans MongoDB
-- [x] Vérification des 4 bases, des comptes et des collections dans chaque moteur
-- [x] Connexions DBeaver et Compass établies
-- [x] `.env.example` aligné (port 5434, `postgre_root`)
-- [ ] Vérifier la cohérence du README principal (ports, noms de services)
-- [ ] Refaire la capture « Connected » de DBeaver (preuve de connexion)
-- [ ] Refaire la capture « New Connection » de Compass (sans mot de passe)
-- [ ] Schéma d'architecture technique (4 environnements, 2 moteurs, outils d'administration, chemin des sauvegardes)
-- [ ] Tableau récapitulatif bases / utilisateurs / droits principaux
-- [ ] Tester l'accès des `adm_*` aux bases `postgres` et `template1`
+**Preuves :**
+- `1.1_10_SEC-201_Test_Isolation_adm_dev.png`
+- `1.1_11_SEC-201_Test_Isolation_PostgreSQL_qualif_prod.png`
+- `1.1_12_SEC-201_Test_Isolation_MongoDB_qualif_prod.png`
 
-**Statut :** infrastructure opérationnelle, 8 bases logiques initialisées, comptes dédiés créés, connexions graphiques établies, tests d'isolation réalisés avec succès pour les accès vérifiés. Il reste à finaliser la documentation et le schéma d'architecture.
+## 9. Reste à faire pour clôturer la partie 1.1
+
+- [x] Réaliser les tests d'accès autorisé et refusé dans PostgreSQL.
+- [x] Réaliser les tests d'accès autorisé et refusé dans MongoDB.
+- [x] Vérifier les quatre bases, les comptes et les collections dans chaque moteur.
+- [x] Établir les connexions DBeaver et Compass.
+- [x] Aligner `.env.example` avec la configuration retenue (port 5434 et `postgre_root`).
+- [ ] Vérifier la cohérence du README principal (ports et noms des services).
+- [ ] Vérifier la qualité et la lisibilité des captures avant livraison.
+- [ ] Produire le schéma d'architecture technique (quatre environnements, deux moteurs, outils d'administration et chemin des sauvegardes).
+- [ ] Préparer un tableau récapitulatif des bases, des utilisateurs et de leurs principaux privilèges.
+- [ ] Examiner les droits des comptes administrateurs sur les bases système `postgres` et `template1`.
+
+---
+
+**État d'avancement :** infrastructure Docker opérationnelle, huit bases logiques initialisées, comptes administrateurs dédiés créés, connexions graphiques établies et tests d'isolation réalisés avec succès pour les accès vérifiés.
+
+**Statut :** les travaux techniques principaux de la partie 1.1 sont réalisés. La documentation générale, le schéma d'architecture et quelques vérifications complémentaires restent à finaliser.
