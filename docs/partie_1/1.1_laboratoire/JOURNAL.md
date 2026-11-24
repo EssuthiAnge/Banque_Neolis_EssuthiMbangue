@@ -237,3 +237,10 @@ Les refus constituent des résultats conformes aux tests négatifs d'autorisatio
 - **Preuve :** capture 1.1_13_test_durcissement_bases_systeme.png.
 - **Remarque :** le bloc de durcissement étant placé après le message final du script, « INITIALISATION POSTGRESQL TERMINEE » s'affiche avant lui. Sans conséquence fonctionnelle.
 - **Leçon :** le moindre privilège doit être testé sur tous les objets, pas seulement ceux que l'on a créés.
+
+## 11. Vérifications complémentaires (rejeu, matrice, authentification)
+
+- **Rejeu depuis zéro :** `docker compose down -v` puis `docker compose up -d`. Les 4 bases, leurs propriétaires et le durcissement A-03 sont recréés automatiquement. Preuve : `1.1_21_rejeu_init_depuis_zero.png`.
+- **Matrice d'isolation complète :** `scripts/test_isolation.sh` teste les 16 combinaisons compte/base sur PostgreSQL et sur MongoDB : 32 tests, 32 conformes. Chaque refus est validé sur son message d'erreur. Log : `tests/resultats/`. Preuve : `1.1_22_matrice_isolation_32_tests.png`.
+- **Authentification PostgreSQL :** `pg_hba.conf` de l'image officielle utilise `trust` pour les connexions locales (127.0.0.1, ::1) et `scram-sha-256` pour toutes les autres. Une connexion depuis un autre conteneur avec un mauvais mot de passe est rejetée (`password authentication failed`), avec le bon elle réussit.
+- **Limite :** en boucle locale dans le conteneur, aucun mot de passe n'est vérifié. Les tests d'isolation par script valident donc les droits `CONNECT`, pas les mots de passe. Réglage par défaut de l'image, acceptable pour un laboratoire.

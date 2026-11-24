@@ -27,3 +27,21 @@
 | 1.1_18_dbeaver_type_connexion_development | RG15 | Choix du type de connexion Development / Test / Production |
 | 1.1_19_dbeaver_types_connexion_proprietes | RG15 | Paramètres des types de connexion |
 | 1.1_20_compass_nouvelle_connexion_27018 | INC-001 | Paramètres de la connexion Compass (hôte localhost, port 27018, sans mot de passe) |
+1.1_21_rejeu_init_depuis_zero.png | INC-001 / A-03 | l'initialisation rejouée depuis un volume vide reproduit les 4 bases, les propriétaires et le durcissement |
+## Captures complémentaires (étapes de clôture 1.1)
+
+| Fichier | Ticket / règle | Ce que la capture prouve |
+|---|---|---|
+| 1.1_21_rejeu_init_depuis_zero | INC-001 / A-03 | Initialisation rejouée depuis un volume vide : 4 bases, propriétaires corrects, durcissement appliqué |
+| 1.1_22_matrice_isolation_32_tests | SEC-201 / RG15 / T13 | Matrice 4×4 PostgreSQL + MongoDB : 32 PASS / 0 FAIL |
+
+## Partie 1.2 – Modélisation MCD/MLD et reconstruction PostgreSQL
+- `1.2_00_schema_sql_cree.png` : Création des 10 tables dans `neolis_dev` (`01_schema.sql`)
+- `1.2_01_donnees_minimales_test.png` : Insertion du jeu minimal de contrôle avant tests de contraintes
+- `1.2_02_refus_doublon_iban.png` : Refus d'une référence bancaire déjà utilisée (`UNIQUE`)
+- `1.2_03_refus_montant_negatif.png` : Refus d'un virement à montant négatif/nul (`CHECK montant > 0`)
+- `1.2_04_refus_meme_compte.png` : Refus d'un virement vers le même compte source et destination (`CHECK`)
+- `1.2_05_refus_fk_client_inexistant.png` : Refus d'une titularité vers un client inexistant (`FOREIGN KEY`)
+- `1.2_06_refus_suppression_client.png` : Blocage de suppression d'un client détenant un compte (`ON DELETE RESTRICT`)
+- `1.2_07_refus_statut_cheque.png` : Refus d'un statut de chèque non reconnu (`CHECK statut`)
+- `1.2_08_vues_creees.png` : Création des vues métier (`v_service_clients`, `v_audit_operations`) et fonction (`total_virements_emis`)

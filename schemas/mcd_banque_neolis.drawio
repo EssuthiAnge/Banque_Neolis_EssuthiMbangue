@@ -1,0 +1,95 @@
+<mxfile host="app.diagrams.net" modified="2026-11-23T20:15:00.000Z" agent="5.0" version="24.0.0" type="device">
+  <diagram id="mcd-neolis" name="MCD Banque NEOLIS">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Titre -->
+        <mxCell id="title" value="MCD – Banque NÉOLIS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="420" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 1. HISTORIQUE_STATUT -->
+        <mxCell id="hist" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;HISTORIQUE_STATUT&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:8px;line-height:1.4;&quot;&gt;&lt;u&gt;&lt;b&gt;id_historique&lt;/b&gt;&lt;/u&gt;&lt;br/&gt;ancien_statut&lt;br/&gt;nouveau_statut&lt;br/&gt;date_changement&lt;br/&gt;auteur_technique&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="410" y="70" width="210" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- 2. AGENCE -->
+        <mxCell id="agence" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;AGENCE&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:8px;line-height:1.4;&quot;&gt;&lt;u&gt;&lt;b&gt;id_agence&lt;/b&gt;&lt;/u&gt;&lt;br/&gt;nom&lt;br/&gt;code_interne&lt;br/&gt;ville&lt;br/&gt;actif&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="70" width="210" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- 3. CLIENT -->
+        <mxCell id="client" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;CLIENT&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:8px;line-height:1.4;&quot;&gt;&lt;u&gt;&lt;b&gt;id_client&lt;/b&gt;&lt;/u&gt;&lt;br/&gt;nom&lt;br/&gt;prenom&lt;br/&gt;email&lt;br/&gt;telephone&lt;br/&gt;adresse&lt;br/&gt;statut&lt;br/&gt;date_entree&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="310" width="210" height="185" as="geometry" />
+        </mxCell>
+
+        <!-- Association TITULARITE -->
+        <mxCell id="titularite" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;détient (TITULARITE)&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:12px;line-height:1.4;&quot;&gt;titulaire_principal&lt;br/&gt;droit_consultation&lt;br/&gt;droit_operation&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;rounded=1;arcSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="410" y="345" width="210" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- 4. COMPTE -->
+        <mxCell id="compte" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;COMPTE&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:8px;line-height:1.4;&quot;&gt;&lt;u&gt;&lt;b&gt;id_compte&lt;/b&gt;&lt;/u&gt;&lt;br/&gt;reference_bancaire&lt;br/&gt;devise&lt;br/&gt;type_compte&lt;br/&gt;statut&lt;br/&gt;date_ouverture&lt;br/&gt;solde&lt;br/&gt;decouvert_autorise&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="305" width="210" height="185" as="geometry" />
+        </mxCell>
+
+        <!-- 5. CHEQUE -->
+        <mxCell id="cheque" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;CHEQUE&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:8px;line-height:1.4;&quot;&gt;&lt;u&gt;&lt;b&gt;id_cheque&lt;/b&gt;&lt;/u&gt;&lt;br/&gt;reference&lt;br/&gt;montant&lt;br/&gt;date_depot&lt;br/&gt;statut&lt;br/&gt;motif_rejet&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="90" width="210" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- 6. MOUVEMENT -->
+        <mxCell id="mouvement" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;MOUVEMENT&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:8px;line-height:1.4;&quot;&gt;&lt;u&gt;&lt;b&gt;id_mouvement&lt;/b&gt;&lt;/u&gt;&lt;br/&gt;sens&lt;br/&gt;montant&lt;br/&gt;type_mouvement&lt;br/&gt;date_mouvement&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="405" width="210" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- 7. BENEFICIAIRE -->
+        <mxCell id="benef" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;BENEFICIAIRE&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:8px;line-height:1.4;&quot;&gt;&lt;u&gt;&lt;b&gt;id_beneficiaire&lt;/b&gt;&lt;/u&gt;&lt;br/&gt;nom&lt;br/&gt;reference_destination&lt;br/&gt;statut&lt;br/&gt;date_creation&lt;br/&gt;date_desactivation&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="655" width="210" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- 8. VIREMENT -->
+        <mxCell id="virement" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;VIREMENT&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:8px;line-height:1.4;&quot;&gt;&lt;u&gt;&lt;b&gt;id_virement&lt;/b&gt;&lt;/u&gt;&lt;br/&gt;reference&lt;br/&gt;cle_idempotence&lt;br/&gt;montant&lt;br/&gt;devise&lt;br/&gt;statut&lt;br/&gt;motif_refus&lt;br/&gt;reference_dest_saisie&lt;br/&gt;date_creation&lt;br/&gt;date_execution&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="655" width="210" height="220" as="geometry" />
+        </mxCell>
+
+        <!-- 9. TICKET_SUPPORT -->
+        <mxCell id="ticket" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;TICKET_SUPPORT&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:8px;line-height:1.4;&quot;&gt;&lt;u&gt;&lt;b&gt;id_ticket&lt;/b&gt;&lt;/u&gt;&lt;br/&gt;numero&lt;br/&gt;auteur&lt;br/&gt;objet&lt;br/&gt;statut&lt;br/&gt;date_creation&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="750" width="210" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- RELATIONS & CARDINALITES -->
+        <!-- CLIENT - TITULARITE -->
+        <mxCell id="rel_cli_tit" value="" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="client" target="titularite">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="card_cli_tit" value="0,N" style="text;html=1;fontColor=#b80000;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="255" y="370" width="35" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- TITULARITE - COMPTE -->
+        <mxCell id="rel_tit_cpt" value="" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1" source="titularite" target="compte">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="card_tit_cpt" value="1,N" style="text;html=1;fontColor=#b80000;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="370" width="35" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- HISTORIQUE - COMPTE -->
+        <mxCell id="rel_hist_cpt" value="historise" style="endArrow=none;html=1;strokeWidth=1.5;fontStyle=2;fontColor=#444444;" edge="1" parent="1" source="hist" target="compte">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="card_hist_1" value="1,1" style="text;html=1;fontColor=#b80000;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="625" y="130" width="35" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card_hist_2" value="0,N" style="text;html=1;fontColor=#b80000;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="300" width="35" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- AGENCE - COMPTE -->
+
+
+
+
