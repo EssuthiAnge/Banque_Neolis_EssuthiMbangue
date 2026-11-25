@@ -1,6 +1,9 @@
-# Index des captures - Partie 1.1 (Laboratoire)
+# Index des captures – Projet Banque NÉOLIS
 
-| Fichier | Ticket / règle | Ce que la capture prouve |
+Ce document recense l'ensemble des preuves visuelles du projet, classées par partie, avec le ticket ou la règle de gestion associée.
+
+## Partie 1.1 – Laboratoire et isolation
+| Fichier | Ticket / Règle | Ce que la capture prouve |
 |---|---|---|
 | 1.1_01_script_init_postgres | INC-001 / RG15 | Script d'init PostgreSQL : rôle non superuser et base par environnement |
 | 1.1_02_script_init_mongo | INC-001 / RG15 | Script d'init MongoDB : utilisateur dbOwner par base, 4 collections |
@@ -15,33 +18,79 @@
 | 1.1_11_SEC-201_Test_Isolation_PostgreSQL_qualif_prod | SEC-201 / RG15 | adm_qualif et adm_prod limités à leur base (PostgreSQL) |
 | 1.1_12_SEC-201_Test_Isolation_MongoDB_qualif_prod | SEC-201 / RG15 | adm_qualif et adm_prod limités à leur base (MongoDB) |
 | 1.1_13_test_durcissement_bases_systeme | SEC-201 / A-03 | 8 refus sur postgres et template1, accès du superuser conservé |
-
-## Captures complémentaires (connexions DBeaver)
-
-| Fichier | Ticket / règle | Ce que la capture prouve |
-|---|---|---|
 | 1.1_14_dbeaver_parametres_connexion_dev | INC-001 | Paramètres de la connexion neolis_dev (compte adm_dev, port 5434, mot de passe masqué) |
 | 1.1_15_dbeaver_connexion_reussie | INC-001 | Test de connexion réussi, PostgreSQL 17.11 |
 | 1.1_16_dbeaver_parametres_connexion_preprod | INC-001 / RG15 | Connexion neolis_preprod avec adm_preprod |
 | 1.1_17_dbeaver_parametres_connexion_prod | INC-001 / RG15 | Connexion neolis_prod avec adm_prod |
 | 1.1_18_dbeaver_type_connexion_development | RG15 | Choix du type de connexion Development / Test / Production |
 | 1.1_19_dbeaver_types_connexion_proprietes | RG15 | Paramètres des types de connexion |
-| 1.1_20_compass_nouvelle_connexion_27018 | INC-001 | Paramètres de la connexion Compass (hôte localhost, port 27018, sans mot de passe) |
-1.1_21_rejeu_init_depuis_zero.png | INC-001 / A-03 | l'initialisation rejouée depuis un volume vide reproduit les 4 bases, les propriétaires et le durcissement |
-## Captures complémentaires (étapes de clôture 1.1)
-
-| Fichier | Ticket / règle | Ce que la capture prouve |
-|---|---|---|
-| 1.1_21_rejeu_init_depuis_zero | INC-001 / A-03 | Initialisation rejouée depuis un volume vide : 4 bases, propriétaires corrects, durcissement appliqué |
+| 1.1_20_compass_nouvelle_connexion_27018 | INC-001 | Paramètres de la connexion Compass (hôte localhost, port 27018) |
+| 1.1_21_rejeu_init_depuis_zero | INC-001 / A-03 | L'initialisation rejouée depuis un volume vide reproduit les 4 bases et le durcissement |
 | 1.1_22_matrice_isolation_32_tests | SEC-201 / RG15 / T13 | Matrice 4×4 PostgreSQL + MongoDB : 32 PASS / 0 FAIL |
 
-## Partie 1.2 – Modélisation MCD/MLD et reconstruction PostgreSQL
-- `1.2_00_schema_sql_cree.png` : Création des 10 tables dans `neolis_dev` (`01_schema.sql`)
-- `1.2_01_donnees_minimales_test.png` : Insertion du jeu minimal de contrôle avant tests de contraintes
-- `1.2_02_refus_doublon_iban.png` : Refus d'une référence bancaire déjà utilisée (`UNIQUE`)
-- `1.2_03_refus_montant_negatif.png` : Refus d'un virement à montant négatif/nul (`CHECK montant > 0`)
-- `1.2_04_refus_meme_compte.png` : Refus d'un virement vers le même compte source et destination (`CHECK`)
-- `1.2_05_refus_fk_client_inexistant.png` : Refus d'une titularité vers un client inexistant (`FOREIGN KEY`)
-- `1.2_06_refus_suppression_client.png` : Blocage de suppression d'un client détenant un compte (`ON DELETE RESTRICT`)
-- `1.2_07_refus_statut_cheque.png` : Refus d'un statut de chèque non reconnu (`CHECK statut`)
-- `1.2_08_vues_creees.png` : Création des vues métier (`v_service_clients`, `v_audit_operations`) et fonction (`total_virements_emis`)
+## Partie 1.2 – Modélisation MCD/MLD et Contraintes
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 1.2_00_schema_sql_cree | INC-001 | Création des 10 tables dans `neolis_dev` (`01_schema.sql`) |
+| 1.2_01_donnees_minimales_test | INC-001 | Insertion du jeu minimal de contrôle avant tests de contraintes |
+| 1.2_02_refus_doublon_iban | RG03 | Refus d'une référence bancaire déjà utilisée (`UNIQUE`) |
+| 1.2_03_refus_montant_negatif | RG05 | Refus d'un virement à montant négatif/nul (`CHECK montant > 0`) |
+| 1.2_04_refus_meme_compte | RG05 | Refus d'un virement vers le même compte source et destination (`CHECK`) |
+| 1.2_05_refus_fk_client_inexistant | RG02 | Refus d'une titularité vers un client inexistant (`FOREIGN KEY`) |
+| 1.2_06_refus_suppression_client | RG01 | Blocage de suppression d'un client détenant un compte (`ON DELETE RESTRICT`) |
+| 1.2_07_refus_statut_cheque | RG12 | Refus d'un statut de chèque non reconnu (`CHECK statut`) |
+| 1.2_08_vues_creees | URG-101 | Création des vues métier (`v_service_clients`, `v_audit_operations`) et fonction PL/pgSQL |
+
+## Partie 1.3 – Requêtes métier et Vérifications
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 1.3_01_clients_sans_compte | URG-101 | `LEFT JOIN` : affiche les clients même s'ils n'ont pas de compte |
+| 1.3_02_cheques_et_agences | URG-104 | Classement des agences par opérations (agrégation `GROUP BY`) |
+| 1.3_03_vue_support_et_fonction | URG-105 | Vue `v_support_tickets` liant un ticket à son virement |
+| 1.3_04_verification_croisee | RG06 / RG14 | Vérification que `solde = somme(mouvements)` (0 ligne retournée) |
+
+## Partie 2.1 – Virements transactionnels et Concurrence
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 2.1_00_creation_procedure | URG-102 | Création de la procédure stockée sécurisée `executer_virement` |
+| 2.1_01_etat_avant_virement | URG-102 | Soldes initiaux d'Emma (1000€) et Sami (100€) |
+| 2.1_02_etat_apres_virement | URG-102 | Soldes après virement : Emma (724.50€) et Sami (375.50€) |
+| 2.1_03_rapprochement_virement_mouvements | URG-103 | Rapprochement du virement avec ses écritures (débit/crédit) |
+| 2.1_04_statistiques_execution_virement | URG-102 | Temps d'exécution du virement (0.03s) |
+| 2.1_05_test_idempotence | RG08 | Refus d'un doublon (double clic) grâce à `cle_idempotence` |
+| 2.1_06_test_rollback_solde | RG07 | Échec (ROLLBACK) pour solde insuffisant, soldes inchangés |
+| 2.1_07_test_rollback_intermediaire | RG06 | Échec en cours de transaction (Rollback) sans altération des soldes |
+| 2.1_08_output_messages | URG-102 | Récapitulatif des messages d'erreur et de succès |
+| 2.1_09_session_A_pid_et_verrou | RG06 | Session A : PID et verrouillage `FOR UPDATE` |
+| 2.1_10_session_A_solde_modifie | RG06 | Session A : Modification non validée (724.50 -> 624.50) |
+| 2.1_11_session_A_statistiques | RG06 | Statistiques de la modification de la Session A |
+| 2.1_12_session_B_pid | RG06 | Session B : PID différent prouvant l'indépendance des sessions |
+| 2.1_13_session_B_lecture_isolee | RG06 / RG14 | Session B lit l'ancienne valeur (724.50) : isolation MVCC |
+| 2.1_14_session_B_statistiques_lecture | RG06 | Statistiques de la lecture isolée |
+| 2.1_15_session_B_blocage_verrou | RG06 | Session B bloquée (sablier) par le `FOR UPDATE` de la Session A |
+| 2.1_16_session_B_deblocage_apres_commit | RG06 | Session B débloquée après COMMIT et voit la nouvelle valeur (624.50) |
+| 2.1_17_session_B_nettoyage_rollback | RG06 | Nettoyage et remise à l'état initial |
+
+## Partie 3.1 – Sécurité et Habilitations
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 3.1_01_pg_audit_privileges | SEC-201 | Tableau des privilèges (audit `information_schema`) |
+| 3.1_02_pg_stagiaire_select_ok | SEC-201 | Le stagiaire peut faire un `SELECT` (autorisé) |
+| 3.1_03_pg_stagiaire_update_refuse | SEC-201 | Le stagiaire ne peut pas faire d'`UPDATE` (refusé) |
+| 3.1_04_pg_stagiaire_drop_refuse | SEC-201 | Le stagiaire ne peut pas faire de `DROP TABLE` (refusé) |
+| 3.1_05_pg_stagiaire_acces_preprod_refuse | SEC-201 | Le stagiaire ne peut pas se connecter à l'environnement PREPROD |
+| 3.1_06_mongo_refus_insertion_et_modification_audit | SEC-201 | L'application ne peut pas modifier un journal d'audit (MongoDB) |
+| 3.1_07_mongo_compass_journal_audit_intact | SEC-201 | Intégrité des journaux d'audit dans MongoDB Compass |
+
+## Partie 3.2 – Indexation et Performance (Bonus inclus)
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 3.2_01_pg_sans_index_seq_scan | RG16 | `Seq Scan` lent (417 blocs) avant création d'index |
+| 3.2_02_pg_avec_index_bitmap_scan | RG16 | `Bitmap Index Scan` (50 blocs) : requête 40x plus rapide |
+| 3.2_03_pg_index_ignore | RG16 | PostgreSQL préfère un `Seq Scan` (99% de la table) malgré l'index |
+| 3.2_04_rapport_reconciliation_pg_mongo | RG14 | Script détectant 2 anomalies (faux virement et divergence de statut) |
+| 3.2_05_mongo_compass_ecarts_volontaires | RG14 | Preuve visuelle des écarts injectés dans MongoDB Compass |
+| 3.2_06_mongo_compass_index_defaut | - | État de la collection avant le bonus |
+| 3.2_07_bonus_mongo_avant_apres_index | Bonus | Terminal : `COLLSCAN` (50k docs) vs `IXSCAN` (50 docs) |
+| 3.2_08_bonus_mongo_compass_50k_docs_index | Bonus | Preuve visuelle des 50 000 documents dans Compass |
+| 3.2_09_bonus_mongo_compass_index_id_client | Bonus | L'index `id_client_1` créé dans MongoDB Compass |
