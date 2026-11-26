@@ -110,3 +110,17 @@ Ce document recense l'ensemble des preuves visuelles du projet, classées par pa
 | 4.1_09_mql_recherche_tags_et_imbrique | RG12 | Recherche dans un tableau (`tags`) et sur un sous-document (`appareil.os`) |
 | 4.1_10_mql_update_et_deleteOne | RG12 | Modification temporaire puis rétablissement (`updateOne`), et suppression ciblée (`deleteOne`) |
 | 4.1_11_mongo_compass_filter_project_sort_limit | RG12 | Démonstration dans Compass des champs `Filter`, `Project`, `Sort` et `Limit` |
+
+## Partie 4.2 – Historiques, Audit et Détection d'Anomalies
+
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 4.2_01_mql_comptage_connexions | RG15 | Comptage via `countDocuments()` des connexions réussies (`2`) et refusées (`1`) |
+| 4.2_02_mql_parcours_session_et_virements | RG15 | Reconstitution chronologique de `SESS-EMMA-01`, comptage consultations (`2`) et virements |
+| 4.2_03_mql_cheques_et_filtre_audit | RG15 | Détection des chèques `en_verification` et filtrage ciblé de `journaux_audit` |
+| 4.2_04_mql_rapport_suppressions_refus | RG15 | Rapport consolidé des actions `suppression_tentee` et `acces_refuse` |
+| 4.2_05_mql_alerte_anomalie_5_refus | RG15 | Double test de règle d'anomalie : alerte déclenchée (`role_stagiaire`) vs normal (`role_admin_labo`) |
+| 4.2_06_mql_tracabilite_croisee_correlation | RG14 / RG15 | Chaînage complet `EVT-REC-004` $\leftrightarrow$ `CORR-EMMA-275` $\leftrightarrow$ `VIR-EMMA-SAMI-001` |
+
+| 4.2_07_mongo_compass_journaux_audit_stagiaire | RG15 | Vue dans Compass des 5 événements `acces_refuse` générés par `role_stagiaire` |
+| 4.2_08_mongo_compass_journaux_audit_admin | RG15 | Vue dans Compass des 2 événements témoins `acces_refuse` générés par `role_admin_labo` |
