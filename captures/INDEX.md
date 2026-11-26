@@ -94,3 +94,19 @@ Ce document recense l'ensemble des preuves visuelles du projet, classées par pa
 | 3.2_07_bonus_mongo_avant_apres_index | Bonus | Terminal : `COLLSCAN` (50k docs) vs `IXSCAN` (50 docs) |
 | 3.2_08_bonus_mongo_compass_50k_docs_index | Bonus | Preuve visuelle des 50 000 documents dans Compass |
 | 3.2_09_bonus_mongo_compass_index_id_client | Bonus | L'index `id_client_1` créé dans MongoDB Compass |
+
+## Partie 4.1 – Collections MongoDB et Requêtes MQL
+
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 4.1_00_mongo_compass_4_environnements | Architecture | Présence des 4 environnements (`dev`, `qualif`, `preprod`, `prod`) et de leurs collections |
+| 4.1_01_mongo_import_jsonl_volumes | RG12 | Importation des fichiers JSONL de recette et vérification des volumes (`5`, `2`, `2`) |
+| 4.1_02_mongo_compass_evenements_navigation | RG12 | Visualisation des événements de navigation importés dans MongoDB Compass |
+| 4.1_04_mongo_compass_evenements_cheques | RG12 | Visualisation des événements de remises de chèques dans MongoDB Compass |
+| 4.1_05_mongo_compass_historiques_operations | RG13 | Visualisation des historiques d'opérations référencés depuis PostgreSQL |
+| 4.1_06_mql_insertion_et_recherche_session | RG12 | Insertion d'événements de test (`insertMany`) et recherche par client/session |
+| 4.1_07_mql_filtre_combine_dates_bson | RG12 | Filtrage combiné par type, période (`BSON Date`), origine, appareil et compte masqué |
+| 4.1_08_mql_projection_support_1_0 | RG12 | Projection support avec inclusion (`1`) des champs utiles et masquage (`0`) de `_id` |
+| 4.1_09_mql_recherche_tags_et_imbrique | RG12 | Recherche dans un tableau (`tags`) et sur un sous-document (`appareil.os`) |
+| 4.1_10_mql_update_et_deleteOne | RG12 | Modification temporaire puis rétablissement (`updateOne`), et suppression ciblée (`deleteOne`) |
+| 4.1_11_mongo_compass_filter_project_sort_limit | RG12 | Démonstration dans Compass des champs `Filter`, `Project`, `Sort` et `Limit` |

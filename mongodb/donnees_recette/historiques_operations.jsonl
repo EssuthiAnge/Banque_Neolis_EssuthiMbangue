@@ -1,0 +1,2 @@
+{"id_op_doc":"OP-DOC-001","sens":"sortant","id_client":"CLT-9998","compte_masque":"FR76****1111","montant":275.50,"statut_doc":"valide","reference_pg":"VIR-EMMA-SAMI-001","correlation_id":"CORR-EMMA-275","date_operation":"2026-11-26T10:05:02Z"}
+{"id_op_doc":"OP-DOC-002","sens":"entrant","id_client":"CLT-9999","compte_masque":"FR76****2222","montant":275.50,"statut_doc":"valide","reference_pg":"VIR-EMMA-SAMI-001","correlation_id":"CORR-EMMA-275","date_operation":"2026-11-26T10:05:02Z"}
