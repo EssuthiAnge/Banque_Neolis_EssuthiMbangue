@@ -1,0 +1,26 @@
+=== DEBUT RESTAURATION POSTGRESQL VERS 'neolis_restore' DEPUIS neolis_dev_20261127_185658.dump ===
+./sauvegardes/postgresql/neolis_dev_20261127_185658.dump: OK
+DROP DATABASE
+CREATE DATABASE
+=== CONTROLES DE COHERENCE SUR NEOLIS_RESTORE ===
+ table_verifiee | nb_lignes 
+----------------+-----------
+ CLIENTS        |       122
+ COMPTES        |       182
+ VIREMENTS      |       501
+ MOUVEMENTS     |       622
+(4 rows)
+
+ nb_contraintes_actives 
+------------------------
+                    116
+(1 row)
+
+CALL
+ id_compte | solde  
+-----------+--------
+      9998 | 700.00
+      9999 | 400.00
+(2 rows)
+
+Restauration PostgreSQL et contrôles terminés en 2s.

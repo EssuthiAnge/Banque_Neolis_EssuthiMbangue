@@ -1,0 +1,12 @@
+=== DEBUT RESTAURATION MONGODB VERS 'neolis_restore' DEPUIS neolis_dev_20261127_210507 ===
+{ ok: 1, dropped: 'neolis_restore' }
+=== COMPARAISON DES VOLUMES ET 2 REQUETES DE CONTROLE ===
+evenements_navigation -> Source (dev): 7 | Restauré (restore): 7
+historiques_operations -> Source (dev): 2 | Restauré (restore): 2
+evenements_cheques -> Source (dev): 2 | Restauré (restore): 2
+journaux_audit -> Source (dev): 11 | Restauré (restore): 11
+simulation_events_bonus -> Source (dev): 50000 | Restauré (restore): 50000
+
+Controle 1 (Session Emma) : 4 documents
+Controle 2 (Virement ref PG) : 2 documents
+Restauration MongoDB et contrôles terminés en 4s.

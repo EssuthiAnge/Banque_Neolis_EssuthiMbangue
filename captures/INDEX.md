@@ -124,3 +124,13 @@ Ce document recense l'ensemble des preuves visuelles du projet, classées par pa
 
 | 4.2_07_mongo_compass_journaux_audit_stagiaire | RG15 | Vue dans Compass des 5 événements `acces_refuse` générés par `role_stagiaire` |
 | 4.2_08_mongo_compass_journaux_audit_admin | RG15 | Vue dans Compass des 2 événements témoins `acces_refuse` générés par `role_admin_labo` |
+
+## Partie 5.1 – Sauvegardes, Exportations et Restauration
+
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 5.1_01_pg_backup_restore_et_virement | RG17 | Sauvegarde `pg_dump` (SHA-256 OK), restauration vers `neolis_restore` et virement témoin réussi |
+| 5.1_02_mongo_backup_restore_et_controles | RG17 | Sauvegarde `mongodump`, restauration vers `neolis_restore`, comparaison volumes et 2 contrôles |
+
+| 5.1_03_mongo_compass_neolis_restore_collections | RG17 | Vue visuelle dans Compass de la base `neolis_restore` et de ses 5 collections restaurées |
+| 5.1_04_dbeaver_neolis_restore_clients | RG17 | Vue visuelle dans DBeaver de la base `neolis_restore` et des 122 clients restaurés |

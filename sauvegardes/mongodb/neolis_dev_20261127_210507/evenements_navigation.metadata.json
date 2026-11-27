@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"adffe5bb673a41c0bca42260957a36e3","collectionName":"evenements_navigation","type":"collection"}

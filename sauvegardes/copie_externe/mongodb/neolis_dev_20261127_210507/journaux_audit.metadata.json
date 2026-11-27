@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"9b90b00c95334b81bd2d0bf69bff0e37","collectionName":"journaux_audit","type":"collection"}

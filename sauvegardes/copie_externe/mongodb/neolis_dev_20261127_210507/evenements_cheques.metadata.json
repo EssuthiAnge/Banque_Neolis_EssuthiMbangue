@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"}],"uuid":"32f1a9eb63664294aa40d7c9ac9d395b","collectionName":"evenements_cheques","type":"collection"}

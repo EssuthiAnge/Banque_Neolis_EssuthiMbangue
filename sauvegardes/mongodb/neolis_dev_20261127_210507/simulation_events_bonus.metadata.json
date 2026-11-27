@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"id_client":{"$numberInt":"1"}},"name":"id_client_1"}],"uuid":"8381eddf7f054c6193b79d8df62029d5","collectionName":"simulation_events_bonus","type":"collection"}
