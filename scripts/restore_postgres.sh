@@ -14,7 +14,7 @@ START_TIME=$(date +%s)
 echo "=== DEBUT RESTAURATION POSTGRESQL VERS 'neolis_restore' DEPUIS $FILENAME ==="
 sha256sum -c "${BACKUP_PATH}.sha256"
 
-docker exec -i neolis-postgres-1 psql -U "$PG_SUPERUSER" -d postgres -c "DROP DATABASE IF EXISTS neolis_restore;"
+docker exec -i neolis-postgres-1 psql -U "$PG_SUPERUSER" -d postgres -c "DROP DATABASE IF EXISTS neolis_restore WITH (FORCE);"
 docker exec -i neolis-postgres-1 psql -U "$PG_SUPERUSER" -d postgres -c "CREATE DATABASE neolis_restore OWNER adm_dev;"
 
 docker cp "$BACKUP_PATH" "neolis-postgres-1:/tmp/${FILENAME}"

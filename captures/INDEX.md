@@ -134,3 +134,10 @@ Ce document recense l'ensemble des preuves visuelles du projet, classées par pa
 
 | 5.1_03_mongo_compass_neolis_restore_collections | RG17 | Vue visuelle dans Compass de la base `neolis_restore` et de ses 5 collections restaurées |
 | 5.1_04_dbeaver_neolis_restore_clients | RG17 | Vue visuelle dans DBeaver de la base `neolis_restore` et des 122 clients restaurés |
+
+## Partie 5.2 – Reprise après Incident et Suppressions Contrôlées
+
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 5.2_01_simulation_incident_et_reprise | PRA / RG17 | Destruction simulée sur `neolis_restore`, reconstruction complète en 8s et contrôles post-reprise |
+| 5.2_02_suppressions_metier_controlees | RG06 / RG09 | Exécution des 5 stratégies de suppression métier (DELETE ciblé, clôture `'clos'`, contrepassation, refus audit) |

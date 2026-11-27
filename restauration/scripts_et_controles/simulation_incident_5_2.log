@@ -1,0 +1,34 @@
+=================================================================
+PARTIE 5.2 : EXERCICE DE REPRISE APRES INCIDENT SIMULE
+Base cible isolee du laboratoire : neolis_restore
+=================================================================
+[Etape 1 & 2] Verification de la sauvegarde externe independante (3-2-1)...
+./sauvegardes/postgresql/neolis_dev_20261127_185658.dump: OK
+9.6M	sauvegardes/copie_externe/mongodb/neolis_dev_20261127_210507
+
+[Etape 3 & 4] Simulation de l'incident sur neolis_restore (sans toucher a neolis_dev)...
+DROP TABLE
+Collection MongoDB historiques_operations supprimee dans neolis_restore.
+Constat de la perte avant reprise :
+ table_virement_apres_incident 
+-------------------------------
+ 
+(1 row)
+
+Documents historiques_operations apres incident : 0
+
+[Etape 5] Reconstruction PostgreSQL et MongoDB depuis la copie externe...
+
+[Etape 6] Validation post-reprise (tables, contraintes, vues, volumes et operation temoin)...
+       controle       | valeur 
+----------------------+--------
+ VIREMENTS_RESTAURES  |    502
+ MOUVEMENTS_RESTAURES |    624
+ VUE_AUDIT_OPERATIONS |    624
+(3 rows)
+
+Documents historiques_operations restaures : 2
+Documents journaux_audit restaures : 11
+
+[Etape 7 & 8] Mesure du temps reel et comparaison avec le RTO :
+REPRISE COMPLETE REUSSIE EN 8 SECONDES (RTO cible : 7200s / 2h).
