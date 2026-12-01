@@ -1,87 +1,71 @@
-import matplotlib.pyplot as plt
-import matplotlib.patches as patches
+import math
+from PIL import Image, ImageDraw, ImageFont
 
-def save_fig(fig, path):
-    fig.savefig(path, dpi=220, bbox_inches='tight', facecolor='white')
-    plt.close(fig)
-    print(f"Schema genere : {path}")
+try:
+    FONT_TITLE = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
+    FONT_HEAD  = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
+    FONT_TEXT  = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
+except Exception:
+    FONT_TITLE = FONT_HEAD = FONT_TEXT = ImageFont.load_default()
 
-# 1. MLD BANQUE NEOLIS
-fig, ax = plt.subplots(figsize=(16, 10))
-ax.set_xlim(0, 16); ax.set_ylim(0, 10); ax.axis('off')
-ax.text(8, 9.6, "MODELE LOGIQUE DE DONNEES (MLD) - BANQUE NEOLIS (PostgreSQL 17)", ha='center', fontsize=14, fontweight='bold', color='#1B365D')
+def arrow(draw, x1, y1, x2, y2, color="#1B365D", width=2):
+    draw.line([(x1, y1), (x2, y2)], fill=color, width=width)
+    angle = math.atan2(y2 - y1, x2 - x1)
+    size = 11
+    p1 = (x2 - size * math.cos(angle - math.pi / 6), y2 - size * math.sin(angle - math.pi / 6))
+    p2 = (x2 - size * math.cos(angle + math.pi / 6), y2 - size * math.sin(angle + math.pi / 6))
+    draw.polygon([(x2, y2), p1, p2], fill=color)
 
-tables = [
-    ("AGENCE", 0.5, 7.6, 3.0, 1.5, ["PK id_agence (SERIAL)", "UK code_interne", "nom, ville, actif"]),
-    ("CLIENT", 0.5, 4.6, 3.0, 2.1, ["PK id_client (SERIAL)", "UK email", "nom, prenom, statut", "telephone, adresse, date_entree"]),
-    ("TITULARITE", 4.4, 5.4, 3.1, 1.5, ["PK/FK id_client -> CLIENT", "PK/FK id_compte -> COMPTE", "titulaire_principal, droits"]),
-    ("COMPTE", 8.4, 6.2, 3.4, 2.4, ["PK id_compte (SERIAL)", "UK reference_bancaire (IBAN)", "FK id_agence -> AGENCE", "type_compte, statut, solde", "decouvert_autorise, devise"]),
-    ("HISTORIQUE_STATUT", 12.4, 7.4, 3.2, 1.6, ["PK id_historique (SERIAL)", "FK id_compte -> COMPTE", "ancien/nouveau_statut, auteur"]),
-    ("BENEFICIAIRE", 4.4, 2.7, 3.1, 1.7, ["PK id_beneficiaire (SERIAL)", "FK id_client -> CLIENT", "nom, reference_destination, statut"]),
-    ("VIREMENT", 8.4, 2.6, 3.5, 2.7, ["PK id_virement (SERIAL)", "UK reference, cle_idempotence", "FK id_compte_source/dest", "FK id_beneficiaire -> BENEFICIAIRE", "montant (>0), statut, motif_refus"]),
-    ("CHEQUE", 12.4, 4.8, 3.2, 1.7, ["PK id_cheque (SERIAL)", "UK reference", "FK id_compte_dest -> COMPTE", "montant (>0), statut, motif_rejet"]),
-    ("MOUVEMENT", 12.4, 1.8, 3.2, 2.1, ["PK id_mouvement (SERIAL)", "FK id_compte, id_virement, id_cheque", "sens (debit/credit), montant (>0)", "CHK exclusivite virement/cheque"]),
-    ("TICKET_SUPPORT", 4.4, 0.4, 3.2, 1.5, ["PK id_ticket (SERIAL)", "UK numero", "FK id_virement (ON DELETE SET NULL)", "auteur, objet, statut"])
-]
-
-for name, x, y, w, h, fields in tables:
-    ax.add_patch(patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05", ec="#1B365D", fc="#F4F7FA", lw=1.5))
-    ax.add_patch(patches.Rectangle((x, y + h - 0.38), w, 0.38, ec="#1B365D", fc="#1B365D"))
-    ax.text(x + w/2, y + h - 0.2, name, ha='center', va='center', color='white', fontweight='bold', fontsize=9.5)
-    for idx, f in enumerate(fields):
-        ax.text(x + 0.12, y + h - 0.62 - idx*0.33, f, va='center', fontsize=8, color='#222222')
-
-arrows = [
-    ((3.5, 8.2), (8.4, 7.8)), ((3.5, 6.0), (4.4, 6.1)), ((7.5, 6.2), (8.4, 7.0)),
-    ((11.8, 8.0), (12.4, 8.1)), ((3.5, 5.0), (4.4, 3.8)), ((7.5, 3.5), (8.4, 3.8)),
-    ((10.1, 6.2), (10.1, 5.3)), ((11.8, 6.5), (12.4, 5.7)), ((11.9, 3.4), (12.4, 3.0)),
-    ((14.0, 4.8), (14.0, 3.9)), ((8.4, 2.8), (7.6, 1.5))
-]
-for p1, p2 in arrows:
-    ax.annotate("", xy=p2, xytext=p1, arrowprops=dict(arrowstyle="->", color="#4A6B82", lw=1.2))
-save_fig(fig, "schemas/MLD_banque_neolis.png")
+def box(draw, x, y, w, h, title, lines, fill="#F4F7FA", outline="#1B365D", header="#1B365D"):
+    draw.rounded_rectangle([x, y, x+w, y+h], radius=8, fill=fill, outline=outline, width=2)
+    draw.rounded_rectangle([x, y, x+w, y+30], radius=8, fill=header)
+    draw.rectangle([x, y+18, x+w, y+30], fill=header)
+    bbox = draw.textbbox((0, 0), title, font=FONT_HEAD)
+    tw = bbox[2] - bbox[0]
+    draw.text((x + (w - tw)/2, y + 7), title, fill="#FFFFFF", font=FONT_HEAD)
+    for idx, line in enumerate(lines):
+        draw.text((x + 12, y + 40 + idx*21), line, fill="#1F2937", font=FONT_TEXT)
 
 # 2. VIREMENT TRANSACTIONNEL ACID
-fig, ax = plt.subplots(figsize=(14, 8))
-ax.set_xlim(0, 14); ax.set_ylim(0, 8); ax.axis('off')
-ax.text(7, 7.6, "DEROULEMENT TRANSACTIONNEL ACID D'UN VIREMENT (executer_virement)", ha='center', fontsize=13, fontweight='bold', color='#1B365D')
+img = Image.new("RGB", (1120, 580), "#FFFFFF")
+d = ImageDraw.Draw(img)
+d.text((250, 18), "DÉROULEMENT TRANSACTIONNEL ACID (executer_virement)", fill="#1B365D", font=FONT_TITLE)
 
-steps = [
-    (0.5, 6.1, 3.2, 0.9, "1. Controle Idempotence\nVerification cle_idempotence\n(Doublon -> sortie sans debit)", "#E8F1F8", "#1B365D"),
-    (4.3, 6.1, 3.4, 0.9, "2. Verrouillage Pessimiste\nSELECT ... FOR UPDATE\nOrdre croissant id_compte (anti-deadlock)", "#E8F1F8", "#1B365D"),
-    (8.3, 6.1, 5.2, 0.9, "3. Regles Metier & Provisions\nComptes actifs ? Source != Dest ? Montant > 0 ?\nSolde + Decouvert >= Montant ?", "#FFF4E5", "#B25900"),
-    (1.2, 3.6, 5.0, 1.3, "CAS VALIDE : Double Ecriture & COMMIT\n- INSERT VIREMENT (statut='valide')\n- UPDATE COMPTE source (-M) & dest (+M)\n- INSERT 2 MOUVEMENTS (1 debit = 1 credit)\n-> COMMIT atomique", "#E6F4EA", "#137333"),
-    (7.8, 3.6, 5.0, 1.3, "CAS DEFAUT / CONCURRENCE : ROLLBACK\n- Solde insuffisant / Compte bloque / Erreur\n- Exception SQL levee -> ROLLBACK total\n- Liberation des verrous FOR UPDATE\n-> Aucun solde modifie", "#FCE8E6", "#C5221F"),
-    (1.2, 1.2, 5.0, 1.1, "4. Publication Post-COMMIT (MongoDB)\nInsertion document dans historiques_operations\navec reference_pg + correlation_id", "#F3E8FD", "#7627BB")
-]
-for x, y, w, h, txt, fc, ec in steps:
-    ax.add_patch(patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.08", ec=ec, fc=fc, lw=1.6))
-    ax.text(x + w/2, y + h/2, txt, ha='center', va='center', fontsize=8.8, fontweight='bold', color='#111111')
+box(d, 30, 70, 310, 105, "1. Contrôle Idempotence", ["Vérification cle_idempotence", "Doublon -> sortie sans débit"], fill="#E8F1F8")
+box(d, 400, 70, 330, 105, "2. Verrouillage Pessimiste", ["SELECT ... FOR UPDATE", "Ordre croissant id_compte (anti-deadlock)"], fill="#E8F1F8")
+box(d, 780, 70, 310, 105, "3. Règles Métier & Provisions", ["Comptes actifs ? Source != Dest ?", "Solde + Découvert >= Montant ?"], fill="#FFF4E5", outline="#B25900", header="#B25900")
+box(d, 60, 245, 450, 145, "CAS VALIDE : Double Écriture & COMMIT", ["INSERT VIREMENT (statut = 'valide')", "UPDATE COMPTE source (-M) & dest (+M)", "INSERT 2 MOUVEMENTS (1 débit = 1 crédit)", "-> COMMIT atomique + libération verrous"], fill="#E6F4EA", outline="#137333", header="#137333")
+box(d, 600, 245, 460, 145, "CAS DÉFAUT / CONCURRENCE : ROLLBACK", ["Solde insuffisant / Compte bloqué / Erreur", "Exception SQL levée -> ROLLBACK intégral", "Libération des verrous FOR UPDATE", "-> Aucun solde modifié"], fill="#FCE8E6", outline="#C5221F", header="#C5221F")
+box(d, 60, 440, 450, 105, "4. Publication Post-COMMIT (MongoDB)", ["Insertion dans historiques_operations", "Lien par reference_pg + correlation_id"], fill="#F3E8FD", outline="#7627BB", header="#7627BB")
 
-ax.annotate("", xy=(4.3, 6.55), xytext=(3.7, 6.55), arrowprops=dict(arrowstyle="->", lw=1.8, color="#1B365D"))
-ax.annotate("", xy=(8.3, 6.55), xytext=(7.7, 6.55), arrowprops=dict(arrowstyle="->", lw=1.8, color="#1B365D"))
-ax.annotate("OUI", xy=(3.7, 4.95), xytext=(9.5, 6.1), arrowprops=dict(arrowstyle="->", lw=1.8, color="#137333"), fontsize=9, fontweight='bold', color='#137333')
-ax.annotate("NON / ERREUR", xy=(10.3, 4.95), xytext=(11.2, 6.1), arrowprops=dict(arrowstyle="->", lw=1.8, color="#C5221F"), fontsize=9, fontweight='bold', color='#C5221F')
-ax.annotate("Apres COMMIT", xy=(3.7, 2.35), xytext=(3.7, 3.6), arrowprops=dict(arrowstyle="->", lw=1.8, color="#7627BB"), fontsize=9, fontweight='bold', color='#7627BB')
-save_fig(fig, "schemas/flux_virement_transactionnel.png")
+arrow(d, 340, 122, 400, 122)
+arrow(d, 730, 122, 780, 122)
+arrow(d, 850, 175, 320, 245, "#137333", 2)
+d.text((510, 195), "OUI (Valide)", fill="#137333", font=FONT_HEAD)
+arrow(d, 960, 175, 850, 245, "#C5221F", 2)
+d.text((925, 205), "NON / ERREUR", fill="#C5221F", font=FONT_HEAD)
+arrow(d, 285, 390, 285, 440, "#137333", 2)
+img.save("schemas/flux_virement_transactionnel.png")
 
 # 3. FLUX HYBRIDE POSTGRESQL <-> MONGODB
-fig, ax = plt.subplots(figsize=(14, 7))
-ax.set_xlim(0, 14); ax.set_ylim(0, 7); ax.axis('off')
-ax.text(7, 6.6, "FLUX D'EVENEMENTS HYBRIDE POSTGRESQL <-> MONGODB & RECONCILIATION", ha='center', fontsize=13, fontweight='bold', color='#1B365D')
+img = Image.new("RGB", (1120, 440), "#FFFFFF")
+d = ImageDraw.Draw(img)
+d.text((220, 18), "FLUX HYBRIDE POSTGRESQL <-> MONGODB & RÉCONCILIATION", fill="#1B365D", font=FONT_TITLE)
 
-boxes = [
-    (0.5, 4.2, 3.6, 1.6, "1. Parcours Client (MongoDB)\nevenements_navigation\n- Connexion, consultation, clic\n- Generation correlation_id", "#E8F1F8", "#1B365D"),
-    (5.2, 4.2, 3.6, 1.6, "2. Execution Financiere (PostgreSQL)\nSource de verite ACID\n- Validation VIREMENT + MOUVEMENT\n- Attribution reference_pg + COMMIT", "#E6F4EA", "#137333"),
-    (9.9, 4.2, 3.6, 1.6, "3. Journalisation Post-COMMIT\nMongoDB (Append-Only)\n- historiques_operations (reference_pg)\n- journaux_audit (traces RBAC)", "#F3E8FD", "#7627BB"),
-    (3.2, 1.2, 7.6, 1.6, "4. Controle Asynchrone & Reconciliation (reconciliation_pg_mongo.sh)\n- Comparaison reference_pg et montants entre PostgreSQL et MongoDB\n- Detection des ecarts documentaires (ex: VIR-FAUX-999) sans modifier les soldes SQL\n- Quarantaine et alerte d'audit en cas de divergence", "#FFF4E5", "#B25900")
-]
-for x, y, w, h, txt, fc, ec in boxes:
-    ax.add_patch(patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.08", ec=ec, fc=fc, lw=1.6))
-    ax.text(x + w/2, y + h/2, txt, ha='center', va='center', fontsize=8.8, fontweight='bold', color='#111111')
+box(d, 30, 75, 310, 130, "1. Parcours Client (MongoDB)", ["evenements_navigation", "- Connexion, consultation, clic", "- Génération correlation_id"], fill="#E8F1F8")
+box(d, 405, 75, 310, 130, "2. Exécution Financière (PostgreSQL)", ["Source de vérité ACID", "- Validation VIREMENT + MOUVEMENT", "- Attribution reference_pg + COMMIT"], fill="#E6F4EA", outline="#137333", header="#137333")
+box(d, 780, 75, 310, 130, "3. Journalisation Post-COMMIT", ["MongoDB (Append-Only)", "- historiques_operations (reference_pg)", "- journaux_audit (traces RBAC)"], fill="#F3E8FD", outline="#7627BB", header="#7627BB")
+box(d, 180, 270, 760, 135, "4. Contrôle Asynchrone & Réconciliation (scripts/reconciliation_pg_mongo.sh)", [
+    "- Comparaison croisée des références (reference_pg) et montants entre PostgreSQL et MongoDB",
+    "- Détection des écarts documentaires (ex: VIR-FAUX-999) sans modifier les soldes SQL",
+    "- Quarantaine et alerte d'audit en cas de divergence détectée"
+], fill="#FFF4E5", outline="#B25900", header="#B25900")
 
-ax.annotate("correlation_id", xy=(5.2, 5.0), xytext=(4.1, 5.0), arrowprops=dict(arrowstyle="->", lw=1.8, color="#1B365D"), fontsize=8.5, fontweight='bold')
-ax.annotate("Post-COMMIT\nuniquement", xy=(9.9, 5.0), xytext=(8.8, 5.0), arrowprops=dict(arrowstyle="->", lw=1.8, color="#137333"), fontsize=8.5, fontweight='bold', color='#137333')
-ax.annotate("Lecture seule SQL", xy=(6.5, 2.85), xytext=(6.8, 4.2), arrowprops=dict(arrowstyle="<->", lw=1.6, color="#B25900"), fontsize=8.5, fontweight='bold')
-ax.annotate("Audit & Ecarts", xy=(9.5, 2.85), xytext=(11.5, 4.2), arrowprops=dict(arrowstyle="<->", lw=1.6, color="#B25900"), fontsize=8.5, fontweight='bold')
-save_fig(fig, "schemas/flux_pg_mongo.png")
+arrow(d, 340, 140, 405, 140)
+d.text((348, 118), "corr_id", fill="#1B365D", font=FONT_HEAD)
+arrow(d, 715, 140, 780, 140, "#137333")
+d.text((720, 118), "COMMIT", fill="#137333", font=FONT_HEAD)
+arrow(d, 560, 205, 560, 270)
+arrow(d, 880, 205, 770, 270)
+img.save("schemas/flux_pg_mongo.png")
+print("2 schemas PNG generes avec succes !")
