@@ -1,0 +1,3 @@
+{"utilisateur_technique":"role_stagiaire","environnement":"preprod","action":"acces_refuse","resultat":"refuse","date_evenement":"2026-11-26T15:00:00Z"}
+{"utilisateur_technique":"role_stagiaire","environnement":"prod","action":"suppression_tentee","resultat":"refuse","cible":"VIREMENT","date_evenement":"2026-11-26T15:02:00Z"}
+{"utilisateur_technique":"role_admin_labo","environnement":"dev","action":"acces_refuse","resultat":"refuse","date_evenement":"2026-11-26T15:05:00Z"}
