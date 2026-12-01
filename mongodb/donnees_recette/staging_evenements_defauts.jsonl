@@ -1,0 +1,4 @@
+{"id_evenement": "EVT-DEF-001", "session": "SESS-DEF", "id_client": "CLT-0001", "type_evenement": "connexion", "defaut": "horodatage_absent"}
+{"id_evenement": "EVT-DEF-002", "session": "SESS-DEF", "id_client": "CLT-0001", "type_evenement": "connexion", "date_evenement": "31/13/2026", "defaut": "date_invalide"}
+{"id_evenement": "EVT-DEF-003", "id_client": "CLT-0002", "type_evenement": "virement_initie", "date_evenement": "2026-10-01T10:00:00Z", "defaut": "session_absente"}
+{"id_evenement": "EVT-REC-001", "session": "SESS-DEF", "id_client": "CLT-9998", "type_evenement": "connexion", "date_evenement": "2026-10-01T10:00:00Z", "defaut": "doublon_identifiant"}
