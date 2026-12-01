@@ -1,5 +1,5 @@
-=== DEBUT RESTAURATION POSTGRESQL VERS 'neolis_restore' DEPUIS neolis_dev_20261127_185658.dump ===
-./sauvegardes/postgresql/neolis_dev_20261127_185658.dump: OK
+=== DEBUT RESTAURATION POSTGRESQL VERS 'neolis_restore' DEPUIS neolis_dev_20261201_141822.dump ===
+./sauvegardes/postgresql/neolis_dev_20261201_141822.dump: OK
 DROP DATABASE
 CREATE DATABASE
 === CONTROLES DE COHERENCE SUR NEOLIS_RESTORE ===
@@ -23,4 +23,4 @@ CALL
       9999 | 400.00
 (2 rows)
 
-Restauration PostgreSQL et contrôles terminés en 2s.
+Restauration PostgreSQL et contrôles terminés en 1s.

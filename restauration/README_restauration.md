@@ -17,7 +17,7 @@
 3. **Sécuriser les accès** : Charger les identifiants depuis `.env` (`set -a; source .env; set +a`) sans les afficher dans les journaux.
 4. **Restaurer PostgreSQL** : Exécuter `./scripts/restore_postgres.sh sauvegardes/copie_externe/postgresql/<fichier>.dump`.
 5. **Restaurer MongoDB** : Exécuter `./scripts/restore_mongo.sh sauvegardes/copie_externe/mongodb/<dossier>`.
-6. **Exécuter les validations** : Contrôler le nombre de lignes (`CLIENT`, `COMPTE`, `VIREMENT`, `MOUVEMENT`), les 116 contraintes actives, la vue `v_audit_operations`, un virement témoin et les volumes des 5 collections MongoDB.
+6. **Exécuter les validations** : Contrôler le nombre de lignes (`CLIENT`, `COMPTE`, `VIREMENT`, `MOUVEMENT`), les 116 contraintes actives, la vue `v_audit_operations`, un virement témoin et les volumes des 6 collections MongoDB.
 7. **Mesurer le RTO réel** : Comparer la durée observée (**8 secondes** lors de l'exercice PRA) au RTO cible de **2 heures (7 200 s)**.
 8. **Difficultés rencontrées et mesures correctives** : Lors du premier essai, la suppression de la base cible a été bloquée par une session client ouverte (DBeaver). Ajout de l'option `DROP DATABASE ... WITH (FORCE)` dans `restore_postgres.sh` pour garantir une reprise autonome.
 

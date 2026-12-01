@@ -1,4 +1,4 @@
-=== DEBUT SAUVEGARDE POSTGRESQL (20261127_185658) ===
-Sauvegarde PostgreSQL réussie en 1s :
--rw-r--r-- 1 essuthi essuthi 619K Nov 27 18:56 ./sauvegardes/postgresql/neolis_dev_20261127_185658.dump
-b291f93e0a54fff5ebcb176627c9c47050d72bdc3c13b26eea95d420ecda062d  ./sauvegardes/postgresql/neolis_dev_20261127_185658.dump
+=== DEBUT SAUVEGARDE POSTGRESQL (20261201_141822) ===
+Sauvegarde PostgreSQL réussie en 0s :
+-rw-r--r-- 1 essuthi essuthi 629K Dec  1 14:18 ./sauvegardes/postgresql/neolis_dev_20261201_141822.dump
+e93f33eab7b935f62e71c76aa2b104df4dd52b55caebdf195f6ed789b5607d82  ./sauvegardes/postgresql/neolis_dev_20261201_141822.dump

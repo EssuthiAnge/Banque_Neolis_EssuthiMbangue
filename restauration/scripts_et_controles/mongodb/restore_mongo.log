@@ -1,10 +1,10 @@
-=== DEBUT RESTAURATION MONGODB VERS 'neolis_restore' DEPUIS neolis_dev_20261127_210507 ===
+=== DEBUT RESTAURATION MONGODB VERS 'neolis_restore' DEPUIS neolis_dev_20261201_140443 ===
 { ok: 1, dropped: 'neolis_restore' }
 === COMPARAISON DES VOLUMES ET 2 REQUETES DE CONTROLE ===
-evenements_navigation -> Source (dev): 7 | Restauré (restore): 7
+evenements_navigation -> Source (dev): 1500 | Restauré (restore): 1500
 historiques_operations -> Source (dev): 2 | Restauré (restore): 2
 evenements_cheques -> Source (dev): 2 | Restauré (restore): 2
-journaux_audit -> Source (dev): 11 | Restauré (restore): 11
+journaux_audit -> Source (dev): 211 | Restauré (restore): 211
 simulation_events_bonus -> Source (dev): 50000 | Restauré (restore): 50000
 
 Controle 1 (Session Emma) : 4 documents
