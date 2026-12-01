@@ -115,10 +115,10 @@ html_full = f"""<!DOCTYPE html>
   }}
   table {{
     width: 100%;
-    table-layout: auto;
+    table-layout: fixed;
     border-collapse: collapse;
     margin: 12px 0;
-    font-size: 8.2pt;
+    font-size: 7.9pt;
   }}
   thead {{
     display: table-header-group;
@@ -131,20 +131,17 @@ html_full = f"""<!DOCTYPE html>
     background-color: #1B365D;
     color: #FFFFFF;
     font-weight: bold;
-    padding: 6px 6px;
+    padding: 5px 4px;
     text-align: left;
     border: 1px solid #1B365D;
   }}
   td {{
-    padding: 5px 6px;
+    padding: 4px 4px;
     border: 1px solid #CBD5E1;
     vertical-align: top;
     overflow-wrap: break-word;
   }}
-  td:first-child {{
-    white-space: nowrap;
-  }}
-  tr:nth-child(even) td {{
+    tr:nth-child(even) td {{
     background-color: #F8FAFC;
   }}
   code {{

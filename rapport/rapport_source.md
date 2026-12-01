@@ -278,7 +278,7 @@ Pour éliminer définitivement la cause racine de l'incident initial (accès dir
 
 ## 7.2 Matrice des habilitations PostgreSQL et MongoDB
 
-| Rôle technique | Périmètre | `SELECT` / `find` | `INSERT` | `UPDATE` | `DELETE` / `DROP` | Exécution `executer_virement` |
+| Rôle technique | Périmètre | `SELECT` / `find` | `INSERT` | `UPDATE` | `DELETE` / `DROP` | Virement |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`role_admin_labo`** | Administration labo | Autorisé | Autorisé | Autorisé | Encadré | Autorisé |
 | **`role_service_client`** | Support &amp; vues clients | Autorisé | Interdit | Interdit | Interdit | Interdit |
