@@ -132,7 +132,7 @@ Ce document recense l'ensemble des preuves visuelles du projet, classées par pa
 | 5.1_01_pg_backup_restore_et_virement | RG17 | Sauvegarde `pg_dump` (SHA-256 OK), restauration vers `neolis_restore` et virement témoin réussi |
 | 5.1_02_mongo_backup_restore_et_controles | RG17 | Sauvegarde `mongodump`, restauration vers `neolis_restore`, comparaison volumes et 2 contrôles |
 
-| 5.1_03_mongo_compass_neolis_restore_collections | RG17 | Vue visuelle dans Compass de la base `neolis_restore` et de ses 5 collections restaurées |
+| 5.1_03_mongo_compass_neolis_restore_collections | RG17 | Vue visuelle dans Compass de la base `neolis_restore` et de ses 6 collections restaurées |
 | 5.1_04_dbeaver_neolis_restore_clients | RG17 | Vue visuelle dans DBeaver de la base `neolis_restore` et des 122 clients restaurés |
 
 ## Partie 5.2 – Reprise après Incident et Suppressions Contrôlées
@@ -141,3 +141,14 @@ Ce document recense l'ensemble des preuves visuelles du projet, classées par pa
 |---|---|---|
 | 5.2_01_simulation_incident_et_reprise | PRA / RG17 | Destruction simulée sur `neolis_restore`, reconstruction complète en 8s et contrôles post-reprise |
 | 5.2_02_suppressions_metier_controlees | RG06 / RG09 | Exécution des 5 stratégies de suppression métier (DELETE ciblé, clôture `'clos'`, contrepassation, refus audit) |
+
+## Compléments de Recette (Volumes 1 500, Staging Qualité & Sauvegardes Synchrones)
+
+| Fichier | Ticket / Règle | Ce que la capture prouve |
+|---|---|---|
+| 1.2_09_staging_qualite_rejets | §2.9 | Isolation de 10 lignes défectueuses en schéma `staging`, tables financières intactes (`501 / 50 / 80 / 622`) |
+| 2.1_18_refus_compte_bloque_et_dest_inexistante | RG05 / RG09 / T06 | Rejet contrôlé d'un virement sur compte bloqué et vers un compte inexistant, soldes intacts |
+| 4.1_12_generation_volumes_mongo_1500 | §2.9 | Génération déterministe (`SEED=42`) de 1 500 événements navigation, 200 audits et 4 stagings |
+| 4.1_13_import_volumes_mongo_1500 | §2.9 | Import validé dans `neolis_dev` (1 500 navigations, 211 audits, 4 stagings, 50 000 bonus) |
+| 5.1_05_mongo_backup_restore_51719_docs | RG17 / T20 | Sauvegarde et restauration synchrones MongoDB de 6 collections / 51 719 documents (0 échec) |
+| 5.1_06_pg_backup_restore_et_controles_finaux | RG17 / T19 | Contrôles finaux des scénarios 5-6 et sauvegarde/restauration PostgreSQL avec schéma `staging` |

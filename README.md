@@ -34,7 +34,7 @@ set -a && source .env && set +a
 for f in postgresql/01_schema.sql postgresql/02_referentiels.sql postgresql/03_seed_data.sql \
          postgresql/04_verification_relations.sql postgresql/05_requetes_metier_1.3.sql \
          postgresql/06_transactions.sql postgresql/07_scenarios_recette.sql \
-         postgresql/10_roles_permissions.sql postgresql/12_performance_index.sql; do
+         postgresql/10_roles_permissions.sql postgresql/11_staging_qualite.sql postgresql/12_performance_index.sql; do
   echo "Exécution de \$f..."
   docker exec -i neolis-postgres-1 psql -U "\$PG_SUPERUSER" -d neolis_dev < "\$f"
 done
@@ -43,6 +43,7 @@ done
 
 ### Étape 4 : Initialisation des collections, droits et données MongoDB
 ```bash
+python3 scripts/generate_mongo_data.py
 ./mongodb/import_recette.sh
 docker exec -i neolis-mongo-1 mongosh -u "\(MONGO_ROOT_USER" -p "\)MONGO_ROOT_PASSWORD" --authenticationDatabase admin < mongodb/01_roles_permissions_mongo.js
 docker exec -i neolis-mongo-1 mongosh -u mongo_admin -p "\$MONGO_ROLE_ADMIN_PASSWORD" --authenticationDatabase neolis_dev < mongodb/03_requetes_mql_4_1.js
